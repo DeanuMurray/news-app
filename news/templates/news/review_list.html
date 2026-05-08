@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Pending Articles</h1>
+<ul>
+{% for a in pending %}
+  <li>{{ a.title }} — <a href="{% url 'news:approve_article' a.pk %}">Approve</a></li>
+{% empty %}
+  <li>No pending articles</li>
+{% endfor %}
+</ul>
+{% endblock %}

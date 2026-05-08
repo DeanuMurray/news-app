@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}My Articles{% endblock %}
+{% block content %}
+<h2>My Articles</h2>
+<p><a href="{% url 'news:create_article' %}" class="btn">+ New Article</a></p>
+{% if not articles %}
+  <p>You have not submitted any articles yet.</p>
+{% endif %}
+{% for article in articles %}
+  <div class="article-card">
+    <h3>{{ article.title }}</h3>
+    <p class="meta">
+      {{ article.created_at|date:"d M Y" }} &bull;
+      {% if article.approved %}
+        <span style="color:green">Approved</span>
+      {% else %}
+        <span style="color:orange">Pending review</span>
+      {% endif %}
+    </p>
+  </div>
+{% endfor %}
+{% endblock %}
